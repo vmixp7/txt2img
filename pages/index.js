@@ -37,7 +37,7 @@ import { replace } from "lodash";
 export const appName = "AI美女生成";
 export const appSubtitle = "輸入中文或英文描述,創造你的AI女友";
 export const appMetaDescription =
-  "AI, free text to image, free txt2img, word to image, art, stable diffustion, sexy girl, beautiful girl, ai girl, genetate, chinese, 中文, 免費中文文生圖, 免費文生圖, 文字產生美女圖, AI美女, AI女友, image to video, img2video, AI video, minimax h3, 圖生影片, 圖片轉影片, 照片變影片, AI影片生成, 免費圖生影片";
+  "AI, free text to image, free txt2img, word to image, art, stable diffustion, sexy girl, beautiful girl, ai girl, genetate, chinese, AI video, 中文, 免費中文文生圖, 免費文生圖, 文字產生美女圖, AI美女, AI女友, image to video, img2video, AI video, minimax h3, 圖生影片, 圖片轉影片, 照片變影片, AI影片生成, 免費圖生影片";
 
 const { publicRuntimeConfig } = getConfig();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
