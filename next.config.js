@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   publicRuntimeConfig: {
-    prodApiHost: "http://219.69.20.135:8188",
-    devApiHost: "http://219.69.20.135:8188",
+    prodApiHost: process.env.API_HOST,
+    devApiHost: process.env.DEV_API_HOST || process.env.API_HOST,
     googleApiKey: "AIzaSyC4KNhzUBgTdjICbZY4U7Ni3gkL7Jm4oVs",
     firebase: {
       apiKey: "AIzaSyC4KNhzUBgTdjICbZY4U7Ni3gkL7Jm4oVs",

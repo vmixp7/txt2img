@@ -1,4 +1,5 @@
 import getConfig from 'next/config'
+import { getApiHost } from "lib/comfyui";
 const { publicRuntimeConfig } = getConfig()
 const ENV  = process.env.NODE_ENV;
 let API_HOST = process.env.API_HOST;
@@ -25,11 +26,7 @@ export default async function handler(req, res) {
 
   req.body.sd_model_checkpoint = checkpointObj[req.body.sd_model_checkpoint];
 
-  if (ENV === 'production') {
-    API_HOST = publicRuntimeConfig.prodApiHost
-  } else {
-    API_HOST = publicRuntimeConfig.devApiHost
-  }
+  API_HOST = getApiHost()
 
   console.log('ENV---------', ENV);
   console.log('API_HOST----', API_HOST);

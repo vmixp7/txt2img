@@ -1,5 +1,5 @@
 import getConfig from 'next/config'
-import { RUN_TIMEOUT, interruptJob } from "lib/comfyui";
+import { getApiHost, RUN_TIMEOUT, interruptJob } from "lib/comfyui";
 const { publicRuntimeConfig } = getConfig()
 const ENV  = process.env.NODE_ENV;
 let API_HOST = process.env.API_HOST;
@@ -62,11 +62,7 @@ export default async function handler(req, res) {
     {}
   );
 
-  if (ENV === 'production') {
-    API_HOST = publicRuntimeConfig.prodApiHost
-  } else {
-    API_HOST = publicRuntimeConfig.devApiHost
-  }
+  API_HOST = getApiHost()
 
   // console.log(`-------------- ${req.body.email} ---------------`);
   // console.log('prompt:', req.body.prompt);
