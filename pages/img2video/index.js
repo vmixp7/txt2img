@@ -105,7 +105,7 @@ export default function Img2Video() {
         filename: sourceFilename,
         type: "output",
       });
-      setImagePreview(`/api/v1/img2video/video?${params}`);
+      setImagePreview(`/api/media?${params}`);
       return;
     }
     if (historyKey) {

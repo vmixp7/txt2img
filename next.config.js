@@ -22,7 +22,6 @@ const nextConfig = {
       "replicate.com",
       "replicate.delivery",
       "user-images.githubusercontent.com",
-      "219.69.20.135",
     ],
   },
   experimental: {

@@ -705,9 +705,9 @@ export default function Home(props) {
             // URL.revokeObjectURL(url);
 
             // download http
-            const response = await fetch(
-              `/api/proxy?url=${encodeURIComponent(img)}`,
-            );
+            // img 是同網域的 /api/media 網址, 直接抓即可
+            const response = await fetch(img);
+            if (!response.ok) return;
             const blob = await response.blob();
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
@@ -721,7 +721,7 @@ export default function Home(props) {
           }}
           onCancel={cancelGeneration}
           makeVideo={(img) => {
-            const filename = new URL(img).searchParams.get("filename");
+            const filename = new URL(img, window.location.origin).searchParams.get("filename");
             router.push(`/img2video?image=${encodeURIComponent(filename)}`);
           }}
         />

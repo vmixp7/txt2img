@@ -108,7 +108,7 @@ export default async function handler(req, res) {
     console.log("filename--", filename);
 
     const resjon = {
-      url: `${API_HOST}/view?filename=${filename}`,
+      url: `/api/media?${new URLSearchParams({ filename })}`,
       filename: filename,
     }
     console.log("resjon---------", resjon);

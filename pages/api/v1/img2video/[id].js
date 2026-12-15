@@ -33,7 +33,7 @@ export default async function handler(req, res) {
       });
       return res.status(200).json({
         status: "done",
-        url: `/api/v1/img2video/video?${params}`,
+        url: `/api/media?${params}`,
       });
     }
 
