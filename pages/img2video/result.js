@@ -127,6 +127,7 @@ export default function Img2VideoResult() {
     <div>
       <Head>
         <title>{`${pageName} - 生成結果`}</title>
+        <meta name="robots" content="noindex" />
       </Head>
 
       <Navbar />

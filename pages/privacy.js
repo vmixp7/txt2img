@@ -1,4 +1,4 @@
-import Head from "next/head";
+import Seo from "components/seo";
 import Link from "next/link";
 import { ArrowLeft as ArrowLeftIcon } from "lucide-react";
 import { Mail as MailIcon } from "lucide-react";
@@ -9,9 +9,7 @@ import { appName } from "./index";
 export default function Privacy() {
   return (
     <div>
-      <Head>
-        <title>{appName}</title>
-      </Head>
+      <Seo title={`隱私政策 - ${appName}`} path="/privacy" />
 
       <Navbar />
 

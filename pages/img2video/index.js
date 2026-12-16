@@ -1,4 +1,4 @@
-import Head from "next/head";
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useDropzone } from "react-dropzone";
@@ -23,10 +23,13 @@ import {
 import Navbar from "components/navbar";
 import HistoryModal from "components/history-modal";
 import { loadHistory, saveHistory, addHistory } from "lib/history";
-import { appMetaDescription } from "../index";
+import Seo from "components/seo";
+import { appName } from "../index";
 
 export const pageName = "圖生影片";
 export const pageSubtitle = "上傳一張圖片,選擇模板或輸入描述,讓圖片動起來";
+const pageDescription =
+  "免費的 AI 圖生影片工具,上傳一張 JPG、PNG 或 WebP 圖片,選擇模板或用中文描述動作,就能把照片變成影片。";
 
 // 模板清單由後台 (/admin) 管理, 從 /api/v1/templates 載入
 // 每筆 { id, label, image, prompt }, image 為模板縮圖網址
@@ -265,17 +268,19 @@ export default function Img2Video() {
 
   return (
     <div>
-      <Head>
-        <title>{pageName}</title>
-        <meta name="description" content={appMetaDescription} />
-        <meta property="og:title" content={pageName} />
-        <meta property="og:description" content={appMetaDescription} />
-      </Head>
+      <Seo
+        title={`${pageName} - 免費 AI 圖片轉影片 | ${appName}`}
+        description={pageDescription}
+        path="/img2video"
+      />
 
       <Navbar />
 
       <main className="max-w-[700px] mx-auto mt-8 px-4">
         <hgroup className="pt-8">
+          <h1 className="text-center text-2xl font-bold mx-6">
+            AI 圖生影片:把照片變成影片
+          </h1>
           <p className="text-center text-lg opacity-60 m-6">{pageSubtitle}</p>
         </hgroup>
 
@@ -378,6 +383,24 @@ export default function Img2Video() {
 
           <div style={{ height: "100px", width: "100%" }} />
         </form>
+
+        {/* 使用說明 */}
+        <section className="pb-24 text-gray-700 leading-relaxed">
+          <h2 className="text-xl font-bold mb-3">如何把圖片轉成影片</h2>
+          <ol className="list-decimal pl-5 mb-6">
+            <li>上傳一張 JPG、PNG 或 WebP 圖片。</li>
+            <li>從「模板」選擇動作,或自己描述畫面要怎麼動。</li>
+            <li>按下「生成影片」,完成後就能在結果頁觀看影片。</li>
+          </ol>
+          <h2 className="text-xl font-bold mb-3">上傳前請注意</h2>
+          <p>
+            請使用你擁有權利的圖片。如果照片中有真人,請先取得對方同意。還沒有圖片的話,可以先用
+            <Link href="/">
+              <a>文生圖</a>
+            </Link>
+            產生一張。
+          </p>
+        </section>
 
         {/* 模板選單 */}
         <Modal

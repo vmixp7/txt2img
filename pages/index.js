@@ -3,6 +3,7 @@ import loginIcon from "../public/login.png";
 import Messages from "components/messages";
 import PromptForm from "components/prompt-form";
 import Navbar from "components/navbar";
+import Seo from "components/seo";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect, useState, useRef } from "react";
@@ -37,7 +38,7 @@ import { replace } from "lodash";
 export const appName = "AI美女生成";
 export const appSubtitle = "輸入中文或英文描述,創造你的AI女友";
 export const appMetaDescription =
-  "AI, free text to image, free txt2img, word to image, art, stable diffustion, sexy girl, beautiful girl, ai girl, genetate, chinese, AI video, 中文, 免費中文文生圖, 免費文生圖, 文字產生美女圖, AI美女, AI女友, image to video, img2video, AI video, minimax h3, 圖生影片, 圖片轉影片, 照片變影片, AI影片生成, 免費圖生影片";
+  "免費的 AI 文生圖工具,輸入中文或英文描述就能產生 AI 美女圖片,提供人物風格與咒語模板,支援直圖與橫圖,還能把圖片轉成 AI 影片。";
 
 const { publicRuntimeConfig } = getConfig();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -635,15 +636,12 @@ export default function Home(props) {
 
   return (
     <div>
+      <Seo
+        title={`${appName} - 免費中文 AI 文生圖、圖生影片`}
+        description={appMetaDescription}
+        path="/"
+      />
       <Head>
-        <title>{appName}</title>
-        <meta name="description" content={appMetaDescription} />
-        <meta property="og:title" content={appName} />
-        <meta property="og:description" content={appMetaDescription} />
-        <meta
-          property="og:image"
-          content="https://paintbytext.chat/opengraph.jpg"
-        />
         <script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-H34DW6JEZ8"
@@ -678,6 +676,9 @@ export default function Home(props) {
         </Link>
 
         <hgroup className="pt-8">
+          <h1 className="text-center text-2xl font-bold mx-6">
+            AI美女生成:免費中文文生圖
+          </h1>
           <p className="text-center text-lg opacity-60 m-6">{appSubtitle}</p>
         </hgroup>
 
@@ -735,6 +736,36 @@ export default function Home(props) {
           formRef={promptFormRef}
           error={error}
         />
+
+        {/* 使用說明, 開始生成後就收起來 */}
+        {events.length === 0 && (
+          <section className="mx-4 pb-24 text-gray-700 leading-relaxed">
+            <h2 className="text-xl font-bold mb-3">如何用文字產生圖片</h2>
+            <ol className="list-decimal pl-5 mb-6">
+              <li>在輸入框用中文或英文描述人物、服裝、場景和光線。</li>
+              <li>從下方的「人物」選擇風格,以及直圖或橫圖。</li>
+              <li>按下 start,等待 AI 產生圖片,完成後可以直接下載。</li>
+            </ol>
+
+            <h2 className="text-xl font-bold mb-3">不知道怎麼寫描述?</h2>
+            <p className="mb-6">
+              點下方的「模板」可以套用現成的咒語,再改成自己想要的內容。描述越具體,結果通常越接近你的想像,例如把「女生」寫成「短髮女生,穿白色洋裝,站在黃昏的海邊」。用過的描述會存在你的瀏覽器,可以從「紀錄」再次套用。
+            </p>
+
+            <h2 className="text-xl font-bold mb-3">讓圖片動起來</h2>
+            <p>
+              產生的圖片可以直接轉成影片,也可以到
+              <Link href="/img2video">
+                <a>圖生影片</a>
+              </Link>
+              上傳自己的圖片。想了解使用的模型與功能,請看
+              <Link href="/about">
+                <a>關於我們</a>
+              </Link>
+              。
+            </p>
+          </section>
+        )}
 
         <Modal toggle={() => setModalOpen(!modalOpen)} isOpen={modalOpen}>
           <div className="modal-header">

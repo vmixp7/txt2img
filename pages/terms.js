@@ -1,4 +1,4 @@
-import Head from "next/head";
+import Seo from "components/seo";
 import Link from "next/link";
 import { ArrowLeft as ArrowLeftIcon } from "lucide-react";
 import Navbar from "components/navbar";
@@ -8,9 +8,7 @@ import { appName } from "./index";
 export default function Terms() {
   return (
     <div>
-      <Head>
-        <title>Terms of Use - {appName}</title>
-      </Head>
+      <Seo title={`使用條款 - ${appName}`} path="/terms" />
 
       <Navbar />
 
@@ -26,7 +24,7 @@ export default function Terms() {
         <li>使用者責任您必須對您在本網站上的行為負責。您不得在本網站製作任何非法、淫穢、誹謗、侵犯他人隱私或其他不當的內容。您不得對本網站進行任何未經授權的訪問或企圖破壞本網站的安全性。</li>
         <li>本網站遵循兒童及少年福利與權益保障法，嚴禁製作含有兒童裸體，兒童色情相關之內容，如違反者將自行負起法律責任。</li>
         <li>上傳圖片使用者上傳之圖片如涉及著作權、肖像權等版權問題，概由上傳者自行負責，本網站一概不予處理。</li>
-        <li>成人內容本網站生成之圖片及影片可能含有成人畫面，使用者須年滿 18 歲方可使用本網站。</li>
+        <li>本網站生成之圖片及影片可能含有成人畫面，使用者須年滿 18 歲方可使用本網站。</li>
         <li>免責聲明本網站上的所有內容僅供參考和信息之用，不構成任何形式的建議或保證。我們不對本網站上的任何內容的準確性、完整性、可靠性、適用性或可用性作出任何保證或陳述。我們不對因使用本網站而導致的任何損失或損害負責。</li>
         <li>連結到第三方網站本網站可能包含指向第三方網站的連結。這些連結僅為方便之用，並不表示我們對這些網站的內容或可靠性作出任何保證或陳述。我們不對因使用或依賴這些網站而導致的任何損失或損害負責。</li>
         <li>修改和終止我們保留隨時修改或終止本網站的權利，恕不另行通知。我們不對因修改或終止本網站而導致的任何損失或損害負責。</li>
