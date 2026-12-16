@@ -1,5 +1,6 @@
 import getConfig from 'next/config'
 import { getApiHost, RUN_TIMEOUT, interruptJob } from "lib/comfyui";
+import { parseTxt2imgRequest, buildTxt2imgWorkflow } from "lib/txt2img-workflow";
 const { publicRuntimeConfig } = getConfig()
 const ENV  = process.env.NODE_ENV;
 let API_HOST = process.env.API_HOST;
@@ -55,12 +56,15 @@ async function getHistory(prompt_id, isAborted) {
 }
 
 export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ detail: "Method not allowed" });
+  }
 
-  // remnove null and undefined values
-  req.body = Object.entries(req.body).reduce(
-    (a, [k, v]) => (v == null ? a : ((a[k] = v), a)),
-    {}
-  );
+  // 不轉送前端的工作流程, 只取出需要的值, 由伺服器組成固定的工作流程
+  const params = parseTxt2imgRequest(req.body);
+  if (params.error) {
+    return res.status(400).json({ detail: params.error });
+  }
 
   API_HOST = getApiHost()
 
@@ -75,7 +79,7 @@ export default async function handler(req, res) {
     const response = await fetch(`${API_HOST}/prompt`, {
       method: "POST",
       headers,
-      body: JSON.stringify(req.body),
+      body: JSON.stringify(buildTxt2imgWorkflow(params)),
     });
     if (response.status > 201) {
       console.log("sdapi err---------", response.status);
@@ -126,7 +130,7 @@ export default async function handler(req, res) {
 export const config = {
   api: {
     bodyParser: {
-      sizeLimit: "10mb",
+      sizeLimit: "100kb",
     },
   },
 };
